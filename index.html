@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="apple-mobile-web-app-title" content="Caja" />
+    <meta name="theme-color" content="#0a2a5e" />
+    <title>Caja Motokar</title>
+    <link rel="stylesheet" href="app.css?v=6" />
+  </head>
+  <body>
+    <main>
+      <form id="login" hidden>
+        <h1>Caja Motokar</h1>
+        <label class="lb">Correo<input id="mail" type="email" required /></label
+        ><label class="lb">Contraseña<input id="pass" type="password" required /></label
+        ><button class="pri">Entrar</button>
+        <p id="err" class="bad"></p>
+      </form>
+      <div id="app" hidden>
+        <h1 id="h1">Hoy</h1>
+        <section id="hoy">
+          <div class="hero">
+            <span>Saldo en caja</span>
+            <div class="big" id="sobra"></div>
+            <div class="split">
+              <div><i class="ce" aria-hidden="true"></i>Efectivo<b id="efe"></b></div>
+              <div><i class="yl" aria-hidden="true"></i>Yape<b id="yap"></b></div>
+            </div>
+          </div>
+          <button class="link ret" data-n="ret">Retirar Yape a efectivo</button>
+          <p id="neg" class="alerta" role="alert" hidden></p>
+          <div class="act">
+            <button class="in" data-n="ing">Me pagaron</button
+            ><button class="out" data-n="gas">Gasté</button>
+          </div>
+          <div class="card" id="meta">
+            <div class="sec"><b>Meta de hoy</b><span id="mn"></span></div>
+            <div class="pista" role="progressbar" aria-label="Meta de hoy" id="mp">
+              <div id="mb"></div>
+            </div>
+            <small id="mt"></small>
+          </div>
+          <div class="sec">
+            <h2>Por pagar</h2>
+            <b id="ptot"></b>
+          </div>
+          <p id="aviso"></p>
+          <div class="list" id="debes"></div>
+          <div class="sec">
+            <h2>Hoy</h2>
+            <span><b class="ok" id="ing"></b>&nbsp; <b class="bad" id="gas"></b></span>
+          </div>
+          <div class="list" id="lista"></div>
+          <button class="sec2" data-z>Cerrar el día</button
+          ><button class="link" data-n="cap">Poner capital en caja</button>
+        </section>
+        <section id="cuentas" hidden>
+          <button class="pri" data-c>Cuenta nueva</button>
+          <p id="vacio">
+            Aquí verás tus préstamos y servicios. Agrega el primero con «Cuenta nueva».
+          </p>
+          <h2>Por pagar</h2>
+          <div class="list" id="pend"></div>
+          <h2>Pagadas y próximas</h2>
+          <div class="list" id="pag"></div>
+          <h2>Anuladas</h2>
+          <div class="list" id="anul"></div>
+        </section>
+        <section id="semana" hidden>
+          <div class="hero">
+            <span>Ganancia de la motokar esta semana</span>
+            <div class="big" id="gm"></div>
+            <small id="gd"></small>
+          </div>
+          <div class="two">
+            <div class="card">Entró<b class="ok" id="si"></b></div>
+            <div class="card">Salió<b class="bad" id="sg"></b></div>
+          </div>
+          <h2 id="sn"></h2>
+          <p class="ley"><b class="ok">■</b> Entró &nbsp;<b class="bad">■</b> Salió</p>
+          <div class="list graf" id="dias"></div>
+          <p id="bi" role="status"></p>
+          <h2>Detalle</h2>
+          <div class="list" id="det"></div>
+        </section>
+        <nav>
+          <button data-t="hoy" class="on">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" /></svg
+            >Hoy</button
+          ><button data-t="cuentas">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" /></svg
+            >Cuentas</button
+          ><button data-t="semana">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20h16M7 20v-7M12 20V5M17 20v-10" /></svg
+            >Semana
+          </button>
+        </nav>
+      </div>
+    </main>
+    <dialog id="dmov">
+      <form id="fm">
+        <div class="head">
+          <span id="tit">Anotar</span><button type="button" class="pill" data-x>Cancelar</button>
+        </div>
+        <div class="seg">
+          <label
+            ><input type="radio" name="tipo" value="ing" checked /><span>Me pagaron</span></label
+          ><label><input type="radio" name="tipo" value="gas" /><span>Gasté</span></label
+          ><label><input type="radio" name="tipo" value="cap" /><span>Capital</span></label
+          ><label><input type="radio" name="tipo" value="ret" /><span>Retiro</span></label>
+        </div>
+        <label class="lb"
+          >Monto (S/)<input
+            id="monto"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0.01"
+            required
+        /></label>
+        <div class="seg">
+          <label
+            ><input type="radio" name="met" value="efectivo" checked /><span>Efectivo</span></label
+          ><label><input type="radio" name="met" value="yape" /><span>Yape</span></label>
+        </div>
+        <div class="seg" id="sm" hidden>
+          <label
+            ><input type="radio" name="moto" value="1" checked /><span>De la motokar</span></label
+          ><label><input type="radio" name="moto" value="0" /><span>Otro gasto</span></label>
+        </div>
+        <div class="chips" id="chips"></div>
+        <label class="lb">Detalle (opcional)<input id="nota" /></label>
+        <p class="bad" id="fe" role="alert"></p>
+        <button class="pri">Guardar</button>
+      </form>
+    </dialog>
+    <dialog id="dcta">
+      <form id="fd">
+        <div class="head">
+          Cuenta nueva<button type="button" class="pill" data-x>Cancelar</button>
+        </div>
+        <label class="lb">Nombre de la cuenta<input id="dn" required /></label
+        ><label class="lb"
+          >Cuota o monto (S/)<input
+            id="dm"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0.01"
+            required /></label
+        ><select id="df" aria-label="Cada cuánto">
+          <option value="dia">Cada día</option>
+          <option value="sem">Cada semana</option>
+          <option value="mes">Cada mes</option>
+          <option value="una">Una sola vez</option></select
+        ><small style="margin-top: 10px">Fecha de la primera cuota</small
+        ><input id="di" type="date" required /><label class="lb"
+          >Número de cuotas (opcional)<input
+            id="dc"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric" /></label
+        ><button class="pri">Agregar</button>
+      </form>
+    </dialog>
+    <dialog id="dpago">
+      <div class="head">
+        <span id="pq"></span><button type="button" class="pill" data-x>Cancelar</button>
+      </div>
+      <p style="margin-top: 8px">¿Cuánto vas a pagar? Puedes abonar una parte.</p>
+      <input id="pm" type="number" inputmode="decimal" step="0.01" aria-label="Monto a pagar" />
+      <p class="bad" id="pe" role="alert"></p>
+      <div class="act">
+        <button data-p="efectivo">Efectivo</button><button class="ya" data-p="yape">Yape</button>
+      </div>
+    </dialog>
+    <dialog id="dcie">
+      <form id="fc">
+        <div class="head">
+          Cerrar el día<button type="button" class="pill" data-x>Cancelar</button>
+        </div>
+        <p style="margin-top: 8px">Cuenta tu efectivo y escribe cuánto tienes.</p>
+        <label class="lb"
+          >Efectivo contado (S/)<input
+            id="cm"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0"
+            required
+        /></label>
+        <p id="cr" role="status"></p>
+        <button class="pri">Guardar cierre</button>
+      </form>
+    </dialog>
+    <dialog id="ddet">
+      <div class="head">Movimiento<button type="button" class="pill" data-x>Cerrar</button></div>
+      <div id="dv"></div>
+      <button class="pri" id="da" data-b="mov">Anular</button>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="logic.js?v=6"></script>
+    <script src="app.js?v=6"></script>
+  </body>
+</html>
